@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>{% block title %}Smart Attendance{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+  {% block head %}{% endblock %}
+</head>
+<body>
+
+{% if session.role == 'admin' %}
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="brand-icon">◈</span>
+    <span class="brand-name">Smart Attendance</span>
+    <span class="role-pill role-admin">ADMIN</span>
+  </div>
+  <div class="nav-links">
+    <a href="{{ url_for('admin_dashboard') }}" class="nav-link {% if request.endpoint=='admin_dashboard' %}active{% endif %}">Dashboard</a>
+    <a href="{{ url_for('admin_register') }}"  class="nav-link {% if request.endpoint=='admin_register'  %}active{% endif %}">Register User</a>
+    <a href="{{ url_for('train_page') }}"      class="nav-link {% if request.endpoint=='train_page'      %}active{% endif %}">Train Model</a>
+    <a href="{{ url_for('attendance') }}"      class="nav-link {% if request.endpoint=='attendance'      %}active{% endif %}">Attendance</a>
+  </div>
+  <div class="nav-right">
+    <span class="admin-badge">{{ session.admin }}</span>
+    <a href="{{ url_for('logout') }}" class="btn-logout">Logout</a>
+  </div>
+  <button class="nav-toggle" onclick="toggleMobileNav()">☰</button>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <a href="{{ url_for('admin_dashboard') }}" onclick="toggleMobileNav()">Dashboard</a>
+  <a href="{{ url_for('admin_register') }}"  onclick="toggleMobileNav()">Register User</a>
+  <a href="{{ url_for('train_page') }}"      onclick="toggleMobileNav()">Train Model</a>
+  <a href="{{ url_for('attendance') }}"      onclick="toggleMobileNav()">Attendance</a>
+  <a href="{{ url_for('logout') }}">Logout</a>
+</div>
+
+{% elif session.role == 'user' %}
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="brand-icon">◈</span>
+    <span class="brand-name">Smart Attendance</span>
+    <span class="role-pill role-user">USER</span>
+  </div>
+  <div class="nav-links">
+    <a href="{{ url_for('user_dashboard') }}" class="nav-link {% if request.endpoint=='user_dashboard' %}active{% endif %}">My Dashboard</a>
+  </div>
+  <div class="nav-right">
+    <span class="admin-badge">{{ session.name }}</span>
+    <a href="{{ url_for('logout') }}" class="btn-logout">Logout</a>
+  </div>
+  <button class="nav-toggle" onclick="toggleMobileNav()">☰</button>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <a href="{{ url_for('user_dashboard') }}" onclick="toggleMobileNav()">My Dashboard</a>
+  <a href="{{ url_for('logout') }}">Logout</a>
+</div>
+{% else %}
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="brand-icon">◈</span>
+    <span class="brand-name">Smart Attendance</span>
+  </div>
+  <div class="nav-right">
+    <a href="{{ url_for('login') }}" class="btn-primary">Login</a>
+  </div>
+</nav>
+{% endif %}
+
+<main class="main-content">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}
+      <div class="flash flash-{{ cat }}">{{ msg }}</div>
+    {% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

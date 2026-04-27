@@ -1,0 +1,279 @@
+{% extends "base.html" %}
+{% block title %}Smart Attendance — AI-Powered Face Recognition{% endblock %}
+
+{% block head %}
+<style>
+  .landing-hero {
+    padding: 6rem 1rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-tag {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: var(--cyan-glow);
+    border: 1px solid rgba(0,229,255,0.3);
+    border-radius: 30px;
+    color: var(--cyan);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+  .hero-title {
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, #fff 0%, var(--cyan) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    max-width: 700px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.6;
+  }
+  .hero-btns {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+  }
+  .hero-btn-lg {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    border-radius: 12px;
+  }
+
+  /* Tech Stack */
+  .tech-row {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    padding: 2rem;
+    background: rgba(255,255,255,0.02);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin: 4rem 0;
+    flex-wrap: wrap;
+  }
+  .tech-item {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .tech-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); }
+
+  /* Features Grid */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    padding: 2rem 1rem 4rem;
+  }
+  .feature-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+    border-radius: 20px;
+    transition: var(--transition);
+  }
+  .feature-card:hover {
+    border-color: var(--cyan);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  }
+  .feature-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--cyan);
+  }
+  .feature-name {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    color: #fff;
+  }
+  .feature-desc {
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* Project Deep Dive */
+  .deep-dive {
+    padding: 6rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .dive-card {
+    background: linear-gradient(145deg, var(--bg2), var(--bg3));
+    border: 1px solid var(--border);
+    padding: 3rem;
+    border-radius: 24px;
+  }
+  .dive-card h2 { font-size: 2.2rem; margin-bottom: 1.5rem; }
+  .dive-card p { color: var(--text-muted); line-height: 1.8; font-size: 1.1rem; margin-bottom: 1.5rem; }
+  .dive-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .dive-list li { color: var(--text); display: flex; align-items: center; gap: 0.75rem; }
+  .dive-list li::before { content: "✔"; color: var(--green); font-weight: bold; }
+
+  /* How it Works */
+  .section-title {
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 2rem;
+    margin: 4rem 0 3rem;
+  }
+  .steps-wrap {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 0 2rem;
+    position: relative;
+  }
+  .step-item-l {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+  .step-num-l {
+    width: 60px;
+    height: 60px;
+    background: var(--bg3);
+    border: 2px solid var(--cyan);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 1.5rem;
+    font-family: 'Space Mono', monospace;
+    color: var(--cyan);
+    box-shadow: 0 0 20px var(--cyan-glow);
+  }
+  .step-item-l h3 { margin-bottom: 0.75rem; }
+  .step-item-l p { color: var(--text-muted); font-size: 0.9rem; }
+
+  @media (max-width: 768px) {
+    .hero-title { font-size: 2.5rem; }
+    .steps-wrap { flex-direction: column; }
+    .dive-list { grid-template-columns: 1fr; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="landing-hero">
+  <div class="hero-tag">Smart Identity System</div>
+  <h1 class="hero-title">Face Attendance Made Simple</h1>
+  <p class="hero-subtitle">
+    Track attendance using just your face. No ID cards, no manual registers, and no more buddy-punching. Fast, secure, and accurate for any institution.
+  </p>
+  <div class="hero-btns">
+    <a href="{{ url_for('login') }}" class="btn-primary hero-btn-lg">Access Portal</a>
+    <a href="#about" class="btn-secondary hero-btn-lg">Learn More</a>
+  </div>
+</section>
+
+<div class="tech-row">
+  <div class="tech-item"><span class="tech-dot"></span> Python / Flask</div>
+  <div class="tech-item"><span class="tech-dot"></span> OpenCV / dlib</div>
+  <div class="tech-item"><span class="tech-dot"></span> SQLite3</div>
+  <div class="tech-item"><span class="tech-dot"></span> LBPH / Face Recog</div>
+</div>
+
+<section id="about" class="deep-dive">
+  <div class="dive-card">
+    <div style="text-align:center; margin-bottom: 2rem;">
+       <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Light%20bulb/3D/light_bulb_3d.png" alt="Idea" width="100"/>
+    </div>
+    <h2 style="text-align:center; font-size: 2.5rem; margin-bottom: 1.5rem;">What is Smart Attendance?</h2>
+    <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-muted); text-align: center; max-width: 800px; margin: 0 auto 2.5rem;">
+      Smart Attendance is a modern solution that replaces traditional manual registers and ID card scanning with <strong>Advanced Facial Recognition</strong>. 
+      By using a simple camera, our AI identifies individuals in seconds, making attendance marking impossible to fake and incredibly fast to complete.
+    </p>
+    
+    <div class="stats-row" style="margin-top: 3rem;">
+       <div class="stat-card">
+          <div class="scard-icon"><img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Shield/3D/shield_3d.png" width="40"/></div>
+          <div><div class="scard-num">100%</div><div class="scard-lbl">Secure</div></div>
+       </div>
+       <div class="stat-card">
+          <div class="scard-icon"><img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Timer%20clock/3D/timer_clock_3d.png" width="40" alt="Speed"/></div>
+          <div><div class="scard-num">&lt; 1s</div><div class="scard-lbl">Recognition</div></div>
+       </div>
+       <div class="stat-card">
+          <div class="scard-icon"><img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Cloud/3D/cloud_3d.png" width="40"/></div>
+          <div><div class="scard-num">Live</div><div class="scard-lbl">Cloud Sync</div></div>
+       </div>
+    </div>
+  </div>
+</section>
+
+<h2 class="section-title" id="features">Core Features</h2>
+<div class="features-grid">
+  <div class="feature-card">
+    <div class="feature-icon">
+      <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Brain/3D/brain_3d.png" alt="Recognition" width="80"/>
+    </div>
+    <h3 class="feature-name">Advanced Recognition</h3>
+    <p class="feature-desc">Utilizes neural embeddings to match faces even in varied lighting conditions.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">
+      <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/People%20hugging/3D/people_hugging_3d.png" alt="Dual Role" width="80"/>
+    </div>
+    <h3 class="feature-name">Dual-Role System</h3>
+    <p class="feature-desc">Tailored experiences for both Administrators (Management) and Users (Self-service).</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">
+      <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Office%20building/3D/office_building_3d.png" alt="Institution" width="80"/>
+    </div>
+    <h3 class="feature-name">Multi-Institution</h3>
+    <p class="feature-desc">Support for Schools, Colleges, and Offices with custom department tracking.</p>
+  </div>
+</div>
+
+<h2 class="section-title">Workflow</h2>
+<div class="steps-wrap">
+  <div class="step-item-l">
+    <div class="step-num-l">01</div>
+    <div style="margin-bottom:1rem">
+      <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Video%20camera/3D/video_camera_3d.png" alt="Capture" width="60"/>
+    </div>
+    <h3>Identity Capture</h3>
+    <p>Register with a single facial snapshot for instant identity enrollment.</p>
+  </div>
+  <div class="step-item-l">
+    <div class="step-num-l">02</div>
+    <div style="margin-bottom:1rem">
+      <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Brain/3D/brain_3d.png" alt="Recognition" width="60"/>
+    </div>
+    <h3>AI Recognition</h3>
+    <p>Live camera scanning detects and verifies identity in real-time.</p>
+  </div>
+  <div class="step-item-l">
+    <div class="step-num-l">03</div>
+    <div style="margin-bottom:1rem">
+      <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Check%20mark%20button/3D/check_mark_button_3d.png" alt="Log" width="60"/>
+    </div>
+    <h3>Instant Logging</h3>
+    <p>Attendance is marked and time-stamped immediately in the secure database.</p>
+  </div>
+</div>
+
+<section style="text-align:center; padding: 6rem 1rem; margin-top: 4rem; background: var(--bg2); border-radius: 30px;">
+  <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">Professional. Precise. Perfect.</h2>
+  <p style="color:var(--text-muted); margin-bottom: 2.5rem;">Join the future of attendance management.</p>
+  <a href="{{ url_for('login') }}" class="btn-primary hero-btn-lg">Access Portal</a>
+</section>
+{% endblock %}

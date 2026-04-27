@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}My Dashboard — Smart Attendance{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">Welcome, {{ user.name }}!</h1>
+  <p class="page-sub">
+    {{ user.institution_type | capitalize }} — {{ user.institution_name }}
+    {% if user.department %} · {{ user.department }}{% endif %}
+  </p>
+</div>
+
+<!-- User Stats -->
+<div class="stats-row" id="userStatsRow">
+  <div class="stat-card">
+    <div class="scard-icon">
+      <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Check%20mark%20button/3D/check_mark_button_3d.png" width="40" alt="Present"/>
+    </div>
+    <div><div class="scard-num" id="ud_present">—</div><div class="scard-lbl">Days Present</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="scard-icon">
+      <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Calendar/3D/calendar_3d.png" width="40" alt="Total"/>
+    </div>
+    <div><div class="scard-num" id="ud_total">—</div><div class="scard-lbl">Total Days</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="scard-icon">
+      <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Chart%20increasing/3D/chart_increasing_3d.png" width="40" alt="Pct"/>
+    </div>
+    <div><div class="scard-num" id="ud_pct">—%</div><div class="scard-lbl">Attendance %</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="scard-icon">
+      <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Mantelpiece%20clock/3D/mantelpiece_clock_3d.png" width="40" alt="Today"/>
+    </div>
+    <div><div class="scard-num" id="ud_today">—</div><div class="scard-lbl">Today's Status</div></div>
+  </div>
+</div>
+
+<!-- Mark Attendance + History -->
+<div class="reg-layout">
+  <!-- Mark Attendance -->
+  <div class="card">
+    <h2 class="card-title">Mark Attendance</h2>
+    <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:1rem;">
+      Position your face in front of the camera and click Scan to mark today's attendance.
+    </p>
+
+    <div id="todayBanner" style="display:none" class="today-banner">
+      <span class="today-icon">✓</span>
+      <div>
+        <div class="today-label">Already marked today</div>
+        <div class="today-time" id="todayTime"></div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-primary" id="udStartCamBtn" onclick="udStartCamera()">Start Camera</button>
+      <button class="btn-success" id="udScanBtn" onclick="udScan()" disabled>
+        <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Camera%20with%20flash/3D/camera_with_flash_3d.png" width="22" style="vertical-align:middle;margin-right:6px"/> Scan Face
+      </button>
+    </div>
+    <div class="status-msg" id="udStatus"></div>
+  </div>
+
+  <!-- Camera -->
+  <div class="card camera-card">
+    <h2 class="card-title">Camera</h2>
+    <div class="camera-container" id="udCameraContainer">
+      <div class="camera-placeholder" id="udCameraPlaceholder">
+        <span class="cam-icon">⬡</span>
+        <p>Click "Start Camera" to begin</p>
+      </div>
+      <video id="udVideo" autoplay playsinline style="display:none"></video>
+      <canvas id="udCanvas" style="display:none"></canvas>
+      <div class="face-overlay" id="udFaceOverlay" style="display:none">
+        <div class="face-box"></div>
+        <div class="scan-line"></div>
+      </div>
+    </div>
+    <div class="tip-bar">💡 Make sure your face is well-lit and centred in frame</div>
+  </div>
+</div>
+
+<!-- Attendance History -->
+<div class="card" style="margin-top:1.5rem">
+  <h2 class="card-title">My Attendance History</h2>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr><th>Date</th><th>Time</th><th>Confidence</th></tr>
+      </thead>
+      <tbody id="historyTbody">
+        <tr><td colspan="3" class="td-empty">Loading…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  const USER_ID = "{{ user.user_id }}";
+</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/user_dashboard.js') }}"></script>
+{% endblock %}

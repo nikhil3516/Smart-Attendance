@@ -1,0 +1,6 @@
+flask>=2.3.0
+opencv-python>=4.8.0
+opencv-contrib-python>=4.8.0
+numpy>=1.24.0
+# face_recognition requires cmake and dlib — see README for install instructions
+# face_recognition>=1.3.0

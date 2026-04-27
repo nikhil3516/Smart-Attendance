@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Live Attendance — Smart Attendance{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">Live Attendance</h1>
+  <p class="page-sub">Real-time face detection &amp; automatic attendance marking</p>
+</div>
+
+<div class="attend-layout">
+  <!-- Camera + overlay -->
+  <div class="card camera-card wide">
+    <div class="cam-topbar">
+      <div class="live-indicator" id="liveIndicator">
+        <span class="live-dot"></span> LIVE
+      </div>
+      <div class="cam-controls">
+        <button class="btn-primary" id="startBtn" onclick="startAttendance()">
+          <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Play%20button/3D/play_button_3d.png" width="20" style="vertical-align:middle;margin-right:6px"/> Start
+        </button>
+        <button class="btn-secondary" id="stopBtn" onclick="stopAttendance()" disabled>
+          <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Stop%20button/3D/stop_button_3d.png" width="20" style="vertical-align:middle;margin-right:6px"/> Stop
+        </button>
+      </div>
+    </div>
+
+    <div class="camera-container" id="attendContainer">
+      <div class="camera-placeholder" id="attendPlaceholder">
+        <span class="cam-icon">⬡</span>
+        <p>Press Start to activate camera</p>
+      </div>
+      <video id="attendVideo" autoplay playsinline style="display:none"></video>
+      <canvas id="attendCanvas" style="position:absolute;top:0;left:0;pointer-events:none;display:none"></canvas>
+    </div>
+
+    <div class="attend-footer">
+      <span id="fpsLabel">FPS: —</span>
+      <span id="attendMsg" class="attend-msg"></span>
+    </div>
+  </div>
+
+  <!-- Today's log -->
+  <div class="card attend-log-card">
+    <div class="log-header">
+      <h2 class="card-title">Today's Log</h2>
+      <span class="date-badge" id="todayDate"></span>
+    </div>
+    <div class="log-scroll" id="attendLog">
+      <div class="log-empty">No entries yet</div>
+    </div>
+    <div class="log-summary">
+      <span>Total: <strong id="totalMarked">0</strong></span>
+      <button class="btn-link" onclick="loadTodayLog()">↻ Refresh</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/attendance.js') }}"></script>
+{% endblock %}

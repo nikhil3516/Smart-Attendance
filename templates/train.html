@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Train Model — Smart Attendance{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">Train Model</h1>
+  <p class="page-sub">Build the face recognition model from registered faces</p>
+</div>
+
+<div class="train-layout">
+  <div class="card train-card">
+    <div class="train-visual" id="trainVisual">
+      <div class="neural-ring">
+        <div class="nr nr1"></div>
+        <div class="nr nr2"></div>
+        <div class="nr nr3"></div>
+        <div class="nr-core">◈</div>
+      </div>
+    </div>
+
+    <div id="modelStatus" class="model-status-box">
+      <span class="status-dot idle" id="statusDot"></span>
+      <span id="statusText">Checking model status…</span>
+    </div>
+
+    <div class="train-info">
+      <div class="info-item">
+        <span class="info-label">Total Users</span>
+        <span class="info-value" id="totalUsers">—</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Dataset Images</span>
+        <span class="info-value" id="datasetImages">—</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Engine</span>
+        <span class="info-value" id="engineName">—</span>
+      </div>
+    </div>
+
+    <button class="btn-primary full-width" id="trainBtn" onclick="startTraining()">
+      ⚡ Start Training
+    </button>
+
+    <div class="train-log" id="trainLog" style="display:none">
+      <div class="log-entry" id="logEntry">Initialising…</div>
+      <div class="log-bar-wrap"><div class="log-bar" id="logBar"></div></div>
+    </div>
+  </div>
+
+  <div class="card steps-card">
+    <h2 class="card-title">How It Works</h2>
+    <ol class="steps-list">
+      <li>
+        <strong>Load Images</strong>
+        <p>All face images from the <code>dataset/</code> folder are loaded.</p>
+      </li>
+      <li>
+        <strong>Detect Faces</strong>
+        <p>Each image is scanned to locate faces using OpenCV or dlib.</p>
+      </li>
+      <li>
+        <strong>Encode Features</strong>
+        <p>128-dimensional face embeddings are extracted per face.</p>
+      </li>
+      <li>
+        <strong>Save Model</strong>
+        <p>Encodings are saved to <code>model/face_model.pkl</code>.</p>
+      </li>
+    </ol>
+    <div class="warn-box">
+      ⚠ Re-train after adding or deleting users.
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/train.js') }}"></script>
+{% endblock %}

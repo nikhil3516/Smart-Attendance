@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Register — Smart Attendance{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">Register New User</h1>
+  <p class="page-sub">Admin-controlled registration — fill details and capture face</p>
+</div>
+
+<div class="reg-layout">
+  <!-- Form Panel -->
+  <div class="card">
+    <h2 class="card-title">User Details</h2>
+
+    <div class="field-group">
+      <label class="field-label">Full Name</label>
+      <input type="text" id="regName" class="field-input" placeholder="e.g. Alice Johnson"/>
+    </div>
+    <div class="field-group">
+      <label class="field-label">User ID / Roll No / Employee ID</label>
+      <input type="text" id="regId" class="field-input" placeholder="e.g. EMP001"/>
+    </div>
+    <div class="field-group">
+      <label class="field-label">Email</label>
+      <input type="email" id="regEmail" class="field-input" placeholder="user@example.com"/>
+    </div>
+    <div class="field-group">
+      <label class="field-label">Temporary Password</label>
+      <input type="text" id="regPassword" class="field-input" placeholder="They can change later"/>
+    </div>
+
+    <div class="section-divider">Institution Details</div>
+
+    <div class="field-group">
+      <label class="field-label">Institution Type</label>
+      <select id="regInstType" class="field-input" onchange="updateDeptLabel()">
+        <option value="school">School</option>
+        <option value="college">College</option>
+        <option value="office" selected>Office</option>
+      </select>
+    </div>
+    <div class="field-group">
+      <label class="field-label">Institution Name</label>
+      <input type="text" id="regInstName" class="field-input" placeholder="e.g. ABC Corp"/>
+    </div>
+    <div class="field-group">
+      <label class="field-label" id="deptLabel">Department / Team</label>
+      <input type="text" id="regDept" class="field-input" placeholder="e.g. Engineering"/>
+    </div>
+
+    <div class="capture-stats">
+      <div class="stat-box">
+        <span class="stat-num" id="captureCount">0</span>
+        <span class="stat-lbl">Captured</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">10</span>
+        <span class="stat-lbl">Required</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num" id="captureQuality">—</span>
+        <span class="stat-lbl">Quality</span>
+      </div>
+    </div>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="captureProgress"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-primary" id="startCamBtn" onclick="startCamera()">Start Camera</button>
+      <button class="btn-secondary" id="captureFaceBtn" onclick="captureFrame()" disabled>Capture Face</button>
+    </div>
+    <button class="btn-success full-width mt-1" id="registerBtn" onclick="registerUser()" disabled>
+      ✓ Register User
+    </button>
+    <div class="status-msg" id="regStatus"></div>
+  </div>
+
+  <!-- Camera Panel -->
+  <div class="card camera-card">
+    <h2 class="card-title">Live Camera</h2>
+    <div class="camera-container" id="cameraContainer">
+      <div class="camera-placeholder" id="cameraPlaceholder">
+        <span class="cam-icon">⬡</span>
+        <p>Click "Start Camera" to begin</p>
+      </div>
+      <video id="regVideo" autoplay playsinline style="display:none"></video>
+      <canvas id="regCanvas" style="display:none"></canvas>
+      <div class="face-overlay" id="faceOverlay" style="display:none">
+        <div class="face-box"></div>
+        <div class="scan-line"></div>
+      </div>
+    </div>
+    <div class="tip-bar">
+      💡 Look straight → Turn left → Turn right → Tilt up/down
+    </div>
+    <div class="thumb-grid" id="thumbGrid"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/register.js') }}"></script>
+{% endblock %}

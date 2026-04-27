@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — FaceAttend{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">Admin Dashboard</h1>
+  <p class="page-sub">Attendance overview and user management</p>
+</div>
+
+<!-- Stats Row -->
+<div class="stats-row" id="statsRow">
+  <div class="stat-card">
+    <span class="scard-icon">👥</span>
+    <div>
+      <div class="scard-num" id="sc_users">—</div>
+      <div class="scard-lbl">Registered Users</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <span class="scard-icon">📋</span>
+    <div>
+      <div class="scard-num" id="sc_total">—</div>
+      <div class="scard-lbl">Total Records</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <span class="scard-icon">📅</span>
+    <div>
+      <div class="scard-num" id="sc_today">—</div>
+      <div class="scard-lbl">Today's Attendance</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <span class="scard-icon">📈</span>
+    <div>
+      <div class="scard-num" id="sc_avg">—%</div>
+      <div class="scard-lbl">Avg. Attendance</div>
+    </div>
+  </div>
+</div>
+
+<!-- Tabs -->
+<div class="tab-bar">
+  <button class="tab active" onclick="switchTab('attendance', this)">Attendance Records</button>
+  <button class="tab"        onclick="switchTab('users', this)">User Management</button>
+  <button class="tab"        onclick="switchTab('stats', this)">Statistics</button>
+</div>
+
+<!-- ── Attendance Records tab ─────────────────────────────────────────── -->
+<div class="tab-panel active" id="tab-attendance">
+  <div class="toolbar">
+    <input type="date" id="filterDate" class="field-input compact" onchange="loadAttendance()"/>
+    <button class="btn-secondary" onclick="clearFilter()">Clear Filter</button>
+    <button class="btn-success"   onclick="downloadCSV()">⬇ Download CSV</button>
+    <input type="text" id="searchInput" class="field-input compact" placeholder="Search name / ID…" oninput="filterTable()"/>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table" id="attendTable">
+      <thead>
+        <tr>
+          <th>User ID</th><th>Name</th><th>Date</th><th>Time</th><th>Confidence</th>
+        </tr>
+      </thead>
+      <tbody id="attendTbody">
+        <tr><td colspan="5" class="td-empty">Loading…</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-footer">
+    Showing <strong id="rowCount">0</strong> records
+  </div>
+</div>
+
+<!-- ── User Management tab ─────────────────────────────────────────────── -->
+<div class="tab-panel" id="tab-users" style="display:none">
+  <div class="table-wrap">
+    <table class="data-table" id="usersTable">
+      <thead>
+        <tr><th>User ID</th><th>Name</th><th>Registered</th><th>Actions</th></tr>
+      </thead>
+      <tbody id="usersTbody">
+        <tr><td colspan="4" class="td-empty">Loading…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ── Statistics tab ──────────────────────────────────────────────────── -->
+<div class="tab-panel" id="tab-stats" style="display:none">
+  <div class="stats-grid" id="statsGrid">
+    <div class="td-empty" style="padding:2rem">Loading statistics…</div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

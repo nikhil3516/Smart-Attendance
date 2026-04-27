@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — Smart Attendance{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">Admin Dashboard</h1>
+  <p class="page-sub">Attendance overview and user management</p>
+</div>
+
+<!-- Stats Row -->
+<div class="stats-row" id="statsRow">
+  <div class="stat-card clickable-card" onclick="gotoUsers()">
+    <div class="scard-icon">
+      <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/People%20hugging/3D/people_hugging_3d.png" alt="Users" width="44"/>
+    </div>
+    <div><div class="scard-num" id="sc_users">—</div><div class="scard-lbl">Registered Users</div></div>
+  </div>
+  <div class="stat-card clickable-card" onclick="gotoAttendance()">
+    <div class="scard-icon">
+      <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Clipboard/3D/clipboard_3d.png" alt="Records" width="44"/>
+    </div>
+    <div><div class="scard-num" id="sc_total">—</div><div class="scard-lbl">Total Records</div></div>
+  </div>
+  <div class="stat-card clickable-card" onclick="gotoAttendanceToday()">
+    <div class="scard-icon">
+      <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Calendar/3D/calendar_3d.png" alt="Today" width="44"/>
+    </div>
+    <div><div class="scard-num" id="sc_today">—</div><div class="scard-lbl">Today's Attendance</div></div>
+  </div>
+  <div class="stat-card clickable-card" onclick="switchTab('stats', document.querySelector('.tab:nth-child(3)'))">
+    <div class="scard-icon">
+      <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Chart%20increasing/3D/chart_increasing_3d.png" alt="Stats" width="44"/>
+    </div>
+    <div><div class="scard-num" id="sc_avg">—%</div><div class="scard-lbl">Avg. Attendance</div></div>
+  </div>
+</div>
+
+<!-- Tabs -->
+<div class="tab-bar">
+  <button class="tab active" onclick="switchTab('attendance',this)">Attendance Records</button>
+  <button class="tab"        onclick="switchTab('users',this)">User Management</button>
+  <button class="tab"        onclick="switchTab('stats',this)">Statistics</button>
+</div>
+
+<!-- Attendance Records -->
+<div class="tab-panel active" id="tab-attendance">
+  <div class="toolbar">
+    <input type="date" id="filterDate" class="field-input compact" onchange="loadAttendance()"/>
+    <button class="btn-secondary" onclick="clearFilter()">Clear Filter</button>
+    <button class="btn-success"   onclick="downloadCSV()">⬇ Download CSV</button>
+    <input type="text" id="searchInput" class="field-input compact" placeholder="Search name / ID…" oninput="filterTable()"/>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table" id="attendTable">
+      <thead>
+        <tr><th>User ID</th><th>Name</th><th>Institution</th><th>Date</th><th>Time</th><th>Confidence</th></tr>
+      </thead>
+      <tbody id="attendTbody">
+        <tr><td colspan="6" class="td-empty">Loading…</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-footer">Showing <strong id="rowCount">0</strong> records</div>
+</div>
+
+<!-- User Management -->
+<div class="tab-panel" id="tab-users" style="display:none">
+  <div class="table-wrap">
+    <table class="data-table" id="usersTable">
+      <thead>
+        <tr><th>User ID</th><th>Name</th><th>Email</th><th>Institution</th><th>Dept/Class</th><th>Registered</th><th>Actions</th></tr>
+      </thead>
+      <tbody id="usersTbody">
+        <tr><td colspan="7" class="td-empty">Loading…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Statistics -->
+<div class="tab-panel" id="tab-stats" style="display:none">
+  <div class="stats-grid" id="statsGrid">
+    <div class="td-empty" style="padding:2rem">Loading statistics…</div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

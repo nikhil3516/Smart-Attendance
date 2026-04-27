@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Login — Smart Attendance{% endblock %}
+{% block content %}
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <div class="auth-logo">
+       <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Diamond%20with%20a%20dot/3D/diamond_with_a_dot_3d.png" width="50" alt="Logo"/>
+    </div>
+    <h1 class="auth-title">Welcome Back</h1>
+    <p class="auth-sub">Sign in to your account to continue</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for cat, msg in messages %}
+        <div class="alert alert-{{ cat }}">{{ msg }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <!-- Role Tabs -->
+    <div class="login-tabs">
+      <button class="login-tab active" id="tab-admin" onclick="switchLoginTab('admin')">
+        <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Key/3D/key_3d.png" width="20" style="vertical-align:middle;margin-right:6px"/> Admin
+      </button>
+      <button class="login-tab" id="tab-user" onclick="switchLoginTab('user')">
+        <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Office%20building/3D/office_building_3d.png" width="20" style="vertical-align:middle;margin-right:6px"/> User
+      </button>
+    </div>
+
+    <!-- Admin Login -->
+    <form method="POST" action="{{ url_for('login') }}" class="auth-form" id="form-admin">
+      <input type="hidden" name="role" value="admin"/>
+      <div class="field-group">
+        <label class="field-label">Username</label>
+        <input type="text" name="username" class="field-input" placeholder="admin" autocomplete="username" required/>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Password</label>
+        <input type="password" name="password" class="field-input" placeholder="••••••••" autocomplete="current-password" required/>
+      </div>
+      <button type="submit" class="btn-primary full-width">
+        <span>Sign In as Admin</span>
+        <span class="btn-arrow">→</span>
+      </button>
+
+    </form>
+
+    <!-- User Login -->
+    <form method="POST" action="{{ url_for('login') }}" class="auth-form" id="form-user" style="display:none">
+      <input type="hidden" name="role" value="user"/>
+      <div class="field-group">
+        <label class="field-label">Email</label>
+        <input type="email" name="username" class="field-input" placeholder="you@example.com" autocomplete="email" required/>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Password</label>
+        <input type="password" name="password" class="field-input" placeholder="••••••••" autocomplete="current-password" required/>
+      </div>
+      <button type="submit" class="btn-primary full-width">
+        <span>Sign In as User</span>
+        <span class="btn-arrow">→</span>
+      </button>
+      <p class="auth-hint">New here? <a href="{{ url_for('user_register_page') }}" class="link-cyan">Register yourself →</a></p>
+    </form>
+  </div>
+
+  <div class="auth-bg">
+    <div class="scan-ring ring-1"></div>
+    <div class="scan-ring ring-2"></div>
+    <div class="scan-ring ring-3"></div>
+  </div>
+</div>
+
+<script>
+function switchLoginTab(role) {
+  document.getElementById('form-admin').style.display = role==='admin' ? 'block' : 'none';
+  document.getElementById('form-user').style.display  = role==='user'  ? 'block' : 'none';
+  document.querySelectorAll('.login-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-'+role).classList.add('active');
+}
+</script>
+{% endblock %}

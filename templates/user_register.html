@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% block title %}Self Register — Smart Attendance{% endblock %}
+{% block content %}
+<div class="auth-wrapper ureg-wrapper">
+  <div class="ureg-card">
+    <!-- Header -->
+    <div class="ureg-header">
+       <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Diamond%20with%20a%20dot/3D/diamond_with_a_dot_3d.png" width="60" alt="Logo" style="margin-bottom:1rem"/>
+       <h1 class="auth-title">Create Your Account</h1>
+       <p class="auth-sub">Schools • Colleges • Offices</p>
+    </div>
+
+    <!-- Step Indicator -->
+    <div class="steps-indicator">
+      <div class="step-item active" id="si-1">
+        <div class="step-circle">1</div>
+        <span class="step-label">Personal</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step-item" id="si-2">
+        <div class="step-circle">2</div>
+        <span class="step-label">Institution</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step-item" id="si-3">
+        <div class="step-circle">3</div>
+        <span class="step-label">Face Capture</span>
+      </div>
+    </div>
+
+    <!-- Step 1: Personal Details -->
+    <div class="ureg-step" id="step-1">
+      <h2 class="card-title">Personal Details</h2>
+      <div class="field-group">
+        <label class="field-label">Full Name</label>
+        <input type="text" id="uName" class="field-input" placeholder="e.g. Arjun Sharma"/>
+      </div>
+      <div class="field-group">
+        <label class="field-label">User ID / Roll No / Employee ID</label>
+        <input type="text" id="uId" class="field-input" placeholder="e.g. ROLL001 or EMP042"/>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Email Address</label>
+        <input type="email" id="uEmail" class="field-input" placeholder="you@example.com"/>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Password</label>
+        <input type="password" id="uPassword" class="field-input" placeholder="Create a password"/>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Confirm Password</label>
+        <input type="password" id="uConfirmPassword" class="field-input" placeholder="Repeat password"/>
+      </div>
+      <div class="status-msg" id="step1Status"></div>
+      <button class="btn-primary full-width mt-1" onclick="goStep2()">Next: Institution Details →</button>
+      <p class="auth-hint">Already registered? <a href="{{ url_for('login') }}" class="link-cyan">Sign In →</a></p>
+    </div>
+
+    <!-- Step 2: Institution Details -->
+    <div class="ureg-step" id="step-2" style="display:none">
+      <h2 class="card-title">Institution Details</h2>
+      <div class="inst-type-grid">
+        <button class="inst-btn" id="inst-school" onclick="selectInst('school')">
+          <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/School/3D/school_3d.png" width="32" alt="School"/>
+          <span>School</span>
+        </button>
+        <button class="inst-btn" id="inst-college" onclick="selectInst('college')">
+          <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Graduation%20cap/3D/graduation_cap_3d.png" width="32" alt="College"/>
+          <span>College</span>
+        </button>
+        <button class="inst-btn active" id="inst-office" onclick="selectInst('office')">
+          <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Office%20building/3D/office_building_3d.png" width="32" alt="Office"/>
+          <span>Office</span>
+        </button>
+      </div>
+      <div class="field-group">
+        <label class="field-label" id="instNameLabel">Institution / Company Name</label>
+        <input type="text" id="uInstName" class="field-input" placeholder="e.g. TechCorp Pvt Ltd"/>
+      </div>
+      <div class="field-group">
+        <label class="field-label" id="deptLabel">Department / Team</label>
+        <input type="text" id="uDept" class="field-input" placeholder="e.g. Engineering"/>
+      </div>
+      <div class="status-msg" id="step2Status"></div>
+      <div class="btn-row">
+        <button class="btn-secondary" onclick="goStep(1)">← Back</button>
+        <button class="btn-primary" onclick="goStep3()" style="flex:1">Next: Face Capture →</button>
+      </div>
+    </div>
+
+    <!-- Step 3: Face Capture -->
+    <div class="ureg-step" id="step-3" style="display:none">
+      <h2 class="card-title">Face Capture</h2>
+
+      <div class="capture-stats">
+        <div class="stat-box">
+          <span class="stat-num" id="uCaptureCount">0</span>
+          <span class="stat-lbl">Captured</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">10</span>
+          <span class="stat-lbl">Required</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num" id="uCaptureQuality">—</span>
+          <span class="stat-lbl">Status</span>
+        </div>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="uCaptureProgress"></div>
+      </div>
+
+      <div class="camera-container" id="uCameraContainer" style="margin:1rem 0">
+        <div class="camera-placeholder" id="uCameraPlaceholder">
+          <span class="cam-icon">⬡</span>
+          <p>Click "Start Camera" to begin</p>
+        </div>
+        <video id="uVideo" autoplay playsinline style="display:none"></video>
+        <canvas id="uCanvas" style="display:none"></canvas>
+        <div class="face-overlay" id="uFaceOverlay" style="display:none">
+          <div class="face-box"></div>
+          <div class="scan-line"></div>
+        </div>
+      </div>
+
+      <div class="tip-bar">💡 Look straight → Turn left → Turn right → Tilt up/down</div>
+      <div class="thumb-grid" id="uThumbGrid" style="margin-top:.75rem"></div>
+
+      <div class="btn-row" style="margin-top:1rem">
+        <button class="btn-secondary" onclick="goStep(2)">← Back</button>
+        <button class="btn-primary" id="uStartCamBtn" onclick="uStartCamera()">Start Camera</button>
+        <button class="btn-secondary" id="uCaptureFaceBtn" onclick="uCaptureFrame()" disabled>Capture Face</button>
+      </div>
+      <button class="btn-success full-width mt-1" id="uRegisterBtn" onclick="uSubmitRegister()" disabled>
+        ✓ Complete Registration
+      </button>
+      <div class="status-msg" id="step3Status"></div>
+    </div>
+
+  </div>
+  <div class="auth-bg">
+    <div class="scan-ring ring-1"></div>
+    <div class="scan-ring ring-2"></div>
+    <div class="scan-ring ring-3"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/user_register.js') }}"></script>
+{% endblock %}
